@@ -37,7 +37,6 @@ window.__ModuleLoader__.load({
       offPeakRule: 'All other times, weekends and holidays included',
       peakNow: 'Peak',
       offPeakNow: 'Off-peak',
-      sep: ': ',
     }
     const zh = {
       label: '余额',
@@ -54,7 +53,6 @@ window.__ModuleLoader__.load({
       offPeakRule: '其余时间，含周末与节假日',
       peakNow: '高峰',
       offPeakNow: '低谷',
-      sep: '：',
     }
 
     /** Currency symbol; an unknown currency falls back to its code beside the amount. */
@@ -222,16 +220,15 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .abb-tip { animation: none }
       }
-      /* Click-open panel: the context meter's menu surface, radius, and type. */
+      /* Click-open panel: the Token 用量 dialog's surface, heading rule, and padding. */
       .abb-panel {
         position: fixed;
         z-index: 1100;
         box-sizing: border-box;
-        width: min(264px, calc(100vw - 24px));
-        max-width: calc(100vw - 24px);
-        max-height: calc(100dvh - 24px);
-        overflow: auto;
-        padding: 12px;
+        width: max-content;
+        min-width: min(300px, calc(100vw - 24px));
+        max-width: min(400px, calc(100vw - 24px));
+        padding: 16px;
         border: 0;
         border-radius: var(--dsw-radius-lg);
         background: var(--dsw-specific-menu);
@@ -239,37 +236,57 @@ window.__ModuleLoader__.load({
         --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
         box-shadow: var(--dsw-elevation-prominent);
         font-size: 12px;
-        line-height: 20px;
+        line-height: 18px;
         color: var(--dsw-alias-label-secondary);
         cursor: default;
+        max-height: calc(100dvh - 24px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+        --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
       }
-      .abb-panel-rows {
-        margin: 0;
-      }
-      .abb-panel-row {
+      .abb-panel-title {
         display: flex;
-        align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
-        padding: 2px 0;
-      }
-      .abb-panel-row dt {
-        color: var(--dsw-alias-label-secondary);
-      }
-      .abb-panel-row dd {
-        margin: 0;
-        font-variant-numeric: tabular-nums;
+        gap: 16px;
+        margin-bottom: 8px;
         color: var(--dsw-alias-label-primary);
-      }
-      .abb-panel-amount {
         font-weight: 500;
       }
-      .abb-panel-rule {
+      .abb-panel-title-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .abb-panel-title-label svg {
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+      .abb-panel-title-value {
+        font-variant-numeric: tabular-nums;
+      }
+      .abb-panel-title-rule {
+        margin-bottom: 10px;
+        border-top: 0.5px solid var(--dsw-alias-border-l2);
+      }
+      .abb-panel-details {
+        display: grid;
+        grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
+        gap: 6px 16px;
         margin: 0;
         color: var(--dsw-alias-label-tertiary);
       }
-      .abb-panel-rows + .abb-panel-rule {
-        margin-top: 8px;
+      .abb-panel-details dt,
+      .abb-panel-details dd {
+        min-width: 0;
+        margin: 0;
+      }
+      .abb-panel-details dd {
+        color: var(--dsw-alias-label-secondary);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
       }
     `
 
@@ -644,6 +661,17 @@ window.__ModuleLoader__.load({
       const spentCents = current === null ? 0 : current.spentCents
       const spentText = centsLabel(spentCents, current === null ? 'CNY' : current.currency)
 
+      const decreaseLabel = current !== null && typeof current.at === 'number'
+        ? t('decreaseSince', { time: clockText(current.at) })
+        : t('decrease')
+      const rows = [
+        [decreaseLabel, spentText],
+        ...(bonus.length > 0 ? [[t('bonus'), bonus.join(' / ')]] : []),
+        [t('currentPeriod'), peak ? t('peakNow') : t('offPeakNow')],
+        [t('peakHours'), t('peakRule')],
+        [t('offPeakHours'), t('offPeakRule')],
+      ]
+
       const panelNode = panel === null || ReactDOM === null ? null : h('div', {
         ref: panelRef,
         className: 'abb-panel',
@@ -651,20 +679,15 @@ window.__ModuleLoader__.load({
         'aria-label': t('currentBalance'),
         style: { left: panel.left, top: panel.top, visibility: panel.placed ? 'visible' : 'hidden' },
       },
-        h('dl', { className: 'abb-panel-rows' },
-          h('div', { className: 'abb-panel-row' },
-            h('dt', null, current !== null && typeof current.at === 'number'
-              ? t('decreaseSince', { time: clockText(current.at) })
-              : t('decrease')), h('dd', null, spentText)),
-          h('div', { className: 'abb-panel-row' },
-            h('dt', null, t('currentBalance')),
-            h('dd', { className: 'abb-panel-amount' }, amount === null ? '--' : amount)),
-          bonus.length > 0 ? h('div', { className: 'abb-panel-row' },
-            h('dt', null, t('bonus')), h('dd', null, bonus.join(' / '))) : null,
-          h('div', { className: 'abb-panel-row' },
-            h('dt', null, t('currentPeriod')), h('dd', null, peak ? t('peakNow') : t('offPeakNow')))),
-        h('p', { className: 'abb-panel-rule' }, t('peakHours') + t('sep') + t('peakRule')),
-        h('p', { className: 'abb-panel-rule' }, t('offPeakHours') + t('sep') + t('offPeakRule')))
+        h('div', { className: 'abb-panel-title' },
+          h('span', { className: 'abb-panel-title-label' }, h(WalletIcon), t('currentBalance')),
+          h('span', { className: 'abb-panel-title-value' }, amount === null ? '--' : amount)),
+        h('div', { className: 'abb-panel-title-rule' }),
+        h('dl', { className: 'abb-panel-details' },
+          rows.flatMap(([label, value], index) => [
+            h('dt', { key: 'dt' + index }, label),
+            h('dd', { key: 'dd' + index }, value),
+          ])))
 
       return h(React.Fragment, null,
         h('style', null, CSS),
