@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="余额徽章与点击面板示意">
+  <rect width="640" height="360" fill="#1b1c1e"/>
+  <text x="40" y="34" fill="#7f858c" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">DeepSeek Harness · 输入框下方</text>
+
+  <!-- click-open panel -->
+  <rect x="120" y="52" width="400" height="196" rx="16" fill="#2b2c2f" stroke="#3c4043" stroke-width="1"/>
+  <text x="144" y="84" fill="#e8eaed" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500">当前余额</text>
+  <text x="496" y="84" fill="#e8eaed" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500">¥12.34</text>
+  <line x1="144" y1="100" x2="496" y2="100" stroke="#3c4043" stroke-width="1"/>
+
+  <g font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">
+    <text x="144" y="124" fill="#9aa0a6">余额减少（自 18:32 起）</text>
+    <text x="496" y="124" fill="#e8eaed" text-anchor="end">¥0.42</text>
+
+    <text x="144" y="146" fill="#9aa0a6">赠送额度</text>
+    <text x="496" y="146" fill="#e8eaed" text-anchor="end">¥0.05</text>
+
+    <text x="144" y="168" fill="#9aa0a6">当前时段</text>
+    <text x="496" y="168" fill="#e8eaed" text-anchor="end">低谷</text>
+
+    <text x="144" y="190" fill="#9aa0a6">高峰时段</text>
+    <text x="496" y="190" fill="#e8eaed" text-anchor="end">工作日 09:00–12:00、14:00–18:00</text>
+
+    <text x="144" y="212" fill="#9aa0a6">低谷时段</text>
+    <text x="496" y="212" fill="#e8eaed" text-anchor="end">其余时间，含周末与节假日</text>
+  </g>
+
+  <!-- composer strip with the badge -->
+  <rect x="40" y="276" width="560" height="52" rx="14" fill="#26272a" stroke="#34363a" stroke-width="1"/>
+  <rect x="252" y="288" width="136" height="28" rx="8" fill="#323438"/>
+  <g transform="translate(264 294)">
+    <path d="M2 4.6C2 3.72 2.72 3 3.6 3h8.8c.88 0 1.6.72 1.6 1.6v.65H3.6" fill="none" stroke="#c4c8cc" stroke-width="1.3" stroke-linecap="round"/>
+    <rect x="2" y="5.25" width="12" height="7.9" rx="1.9" fill="none" stroke="#c4c8cc" stroke-width="1.3"/>
+    <circle cx="10.9" cy="9.2" r="1.15" fill="#c4c8cc"/>
+  </g>
+  <text x="286" y="307" fill="#e8eaed" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">余额 ¥12.34</text>
+  <text x="40" y="352" fill="#5f646a" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">示意：实际金额来自账户接口，随账户余额变化</text>
+</svg>

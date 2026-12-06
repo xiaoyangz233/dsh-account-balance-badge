@@ -10,6 +10,12 @@ current peak / off-peak window.
 
 ---
 
+## 演示
+
+![余额徽章与点击面板](docs/demo.svg)
+
+---
+
 ## 功能
 
 - **常驻余额**：输入框下方一行 `余额 ¥xx.xx`，和轮次、token 统计并排。
