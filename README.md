@@ -72,6 +72,47 @@ current peak / off-peak window.
   按北京时间自然日切换，不上传任何服务器。
 - 不产生模型请求。
 
+## 兼容性
+
+本插件按 DeepSeek Harness 的公开插件机制编写，开发与验证时使用的版本是
+**DSH 0.2.2-rc.5**（Desktop 与 Web 同一套客户端）。
+
+### 依赖的公开接口
+
+| 用途 | 依赖 |
+|---|---|
+| 渲染位置 | 客户端插槽 `conversation.composer.dock`（list，session 作用域） |
+| 余额读取 | `ctx.remote.account.getBalance(clientMetadata)` |
+| 立即刷新 | 客户端事件 `account-ui/refresh`（**可选**，缺失时仍有 15 秒轮询） |
+| 应用配置 | `dsh.bundle.patch`、`dsh.client`、`window.__ModuleLoader__` |
+| 外观 | 主题 token `--dsw-alias-*`、`--dsw-specific-menu`、`--dsw-elevation-prominent` |
+
+### 版本策略
+
+`package.json` **没有声明** `engines.dsh` 版本范围，因此官方升级不会阻止本插件
+加载：能用的继续用，接口变化时可能表现为**静默失效**（徽章不出现、显示 `--`
+或样式走样），而不是明确的“不兼容”提示。
+
+### 升级 DSH 后的自检
+
+1. 输入框下方是否还有余额徽章；
+2. 点击徽章，面板里的余额与时段是否正常；
+3. 浏览器控制台（F12）有无 `slot entry crashed`、`balance.badge` 相关报错；
+4. **设置 → 插件** 中本插件是否仍为启用状态。
+
+### 失效时的排查顺序
+
+1. 插槽 `conversation.composer.dock` 是否改名或移除；
+2. `account/getBalance` 是否改名、参数或返回结构是否变化；
+3. `account-ui/refresh` 事件是否保留（只影响即时刷新）；
+4. 客户端依赖包 `@deepseek-ai/dsh-client-ui-conversation` 是否改名；
+5. 主题 token 是否改名（只影响外观）。
+
+### 反馈
+
+升级后失效的话，欢迎提 Issue，附上 DSH 版本、控制台报错和插件列表里的状态，
+我会按上面的排查顺序定位。
+
 ## 已知限制
 
 - 需要已登录 DeepSeek 账户；未登录时徽章不显示。
