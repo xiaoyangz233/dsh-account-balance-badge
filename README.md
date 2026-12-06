@@ -20,7 +20,7 @@ current peak / off-peak window.
   - `赠送额度`（大于 0 才显示）
   - `当前时段`：高峰 / 低谷
   - 高峰、低谷时段的划分说明
-- **自动刷新**：页面可见时约每 15 秒读取一次，窗口重新获得焦点、标签页切回、登录/退出、充值返回时立即刷新。
+- **自动刷新**：页面可见时约每 5 秒读取一次，窗口重新获得焦点、标签页切回、登录/退出、充值返回时立即刷新。
 - **未登录自动隐藏**：登录状态通过账户接口判断，不额外猜测。
 
 ## 安装
@@ -85,7 +85,7 @@ current peak / off-peak window.
 |---|---|
 | 渲染位置 | 客户端插槽 `conversation.composer.dock`（list，session 作用域） |
 | 余额读取 | `ctx.remote.account.getBalance(clientMetadata)` |
-| 立即刷新 | 客户端事件 `account-ui/refresh`（**可选**，缺失时仍有 15 秒轮询） |
+| 立即刷新 | 客户端事件 `account-ui/refresh`（**可选**，缺失时仍有 5 秒轮询） |
 | 应用配置 | `dsh.bundle.patch`、`dsh.client`、`window.__ModuleLoader__` |
 | 外观 | 主题 token `--dsw-alias-*`、`--dsw-specific-menu`、`--dsw-elevation-prominent` |
 
@@ -118,7 +118,7 @@ current peak / off-peak window.
 ## 已知限制
 
 - 需要已登录 DeepSeek 账户；未登录时徽章不显示。
-- 余额每 15 秒采样一次：一次「先消费后充值」落在同一窗口内会净额成一个方向。
+- 余额每 5 秒采样一次：一次「先消费后充值」落在同一窗口内会净额成一个方向。
 - 半夜关闭应用时，当天起点是首次读数的时间，之前的消费不计入「余额减少」。
 - 更换端口、清除站点数据会让当天记录重置。
 - 账户余额为多币种时，徽章优先显示 CNY 钱包。
@@ -131,6 +131,7 @@ current peak / off-peak window.
 
 | 版本 | 日期 | 主要变更 |
 |---|---|---|
+| 1.0.1 | 2026-12-06 | 余额刷新间隔 15 秒 → 5 秒；文档示例金额改为占位符 |
 | 1.0.0 | 2026-12-06 | 首个公开版本：余额徽章、悬停提示、点击面板（余额减少 / 当前余额 / 赠送额度 / 当前时段） |
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Account balance badge",
-    "description": "Shows the recharge balance of your signed-in DeepSeek account as \"Balance ¥12.34\" under the message box, next to the turn and token statistics. It re-reads the balance about every 15 seconds while the page is visible, and immediately after account sign-in, sign-out, top-up returns, and window focus. The badge hides itself while you are signed out; a failed first read shows a muted --, and a later failure keeps the last amount marked as possibly out of date. It reads the same Host account endpoint as Account settings, adds no model requests, and sends no data anywhere else."
+    "description": "Shows the recharge balance of your signed-in DeepSeek account as \"Balance ¥xx.xx\" under the message box, next to the turn and token statistics. It re-reads the balance about every 5 seconds while the page is visible, and immediately after account sign-in, sign-out, top-up returns, and window focus. The badge hides itself while you are signed out; a failed first read shows a muted --, and a later failure keeps the last amount marked as possibly out of date. It reads the same Host account endpoint as Account settings, adds no model requests, and sends no data anywhere else."
   }
 }

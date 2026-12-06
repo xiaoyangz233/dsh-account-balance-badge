@@ -17,7 +17,7 @@ window.__ModuleLoader__.load({
     /** Locale namespace owned by this plugin. */
     const NS = 'balance.badge'
     /** Normal cadence for one account read; focus and account refreshes read sooner. */
-    const REFRESH_MS = 15000
+    const REFRESH_MS = 5000
     /** Host release shown as the client version; the account Remote requires one. */
     const VERSION = (globalThis.__DSH_BOOT__ && globalThis.__DSH_BOOT__.release
       && globalThis.__DSH_BOOT__.release.version) || '0.0.0'

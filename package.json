@@ -1,6 +1,6 @@
 {
   "name": "@local/account-balance-badge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "DSH 账户余额徽章 · Live account balance badge for DeepSeek Harness：余额、余额减少、高峰/低谷时段。",
