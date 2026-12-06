@@ -1,4 +1,6 @@
-# Account Balance Badge · 账户余额徽章
+# DSH 账户余额徽章 · Live account balance badge for DeepSeek Harness
+
+余额、今日余额减少、高峰/低谷时段。
 
 在 DeepSeek Harness 的输入框下方实时显示账户余额，点开可看今日余额减少与当前计费时段，免去每次进「设置 → 账户」查看。
 

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Shows the signed-in DeepSeek account balance under the message box, refreshed without opening Settings.",
+  "description": "DSH 账户余额徽章 · Live account balance badge for DeepSeek Harness：余额、今日余额减少、高峰/低谷时段。",
   "license": "MIT",
   "author": "xiaoyangz233",
   "keywords": ["deepseek-harness", "dsh-plugin", "balance"],
