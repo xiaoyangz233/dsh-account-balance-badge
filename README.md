@@ -127,6 +127,14 @@ current peak / off-peak window.
 
 **设置 → 插件** 中禁用或移除本插件，刷新页面即可。
 
+## 版本历史
+
+| 版本 | 日期 | 主要变更 |
+|---|---|---|
+| 1.0.0 | 2026-12-06 | 首个公开版本：余额徽章、悬停提示、点击面板（余额减少 / 当前余额 / 赠送额度 / 当前时段） |
+
+完整记录见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 目录结构
 
 ```
@@ -138,6 +146,7 @@ current peak / off-peak window.
 ├── locale/en.json        # 插件管理器展示用元数据
 ├── locale/zh.json
 ├── icon.svg              # 插件图标
+├── CHANGELOG.md          # 版本历史
 └── README.md
 ```
 
