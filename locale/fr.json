@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Badge de solde du compte",
+    "description": "Affiche le solde du compte DeepSeek connecté sous la zone de saisie. Un clic ouvre la baisse du solde depuis la première lecture du jour et la période tarifaire actuelle (heures pleines ou creuses, UTC+8). Actualisation toutes les 5 secondes, masqué hors connexion."
+  }
+}

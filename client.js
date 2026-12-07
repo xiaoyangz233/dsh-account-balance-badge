@@ -54,6 +54,102 @@ window.__ModuleLoader__.load({
       peakNow: '高峰',
       offPeakNow: '低谷',
     }
+    const ja = {
+      label: '残高',
+      bonus: 'ボーナス残高',
+      failed: '残高を取得できません',
+      stale: '最新でない可能性があります',
+      currentBalance: '現在の残高',
+      decrease: '残高の減少',
+      decreaseSince: '残高の減少（{time} 以降、UTC+8）',
+      peakHours: 'ピーク時間帯',
+      offPeakHours: 'オフピーク時間帯',
+      currentPeriod: '現在の料金区分',
+      peakRule: '平日 09:00–12:00、14:00–18:00（UTC+8）',
+      offPeakRule: 'それ以外の時間（週末・祝日を含む、UTC+8）',
+      peakNow: 'ピーク',
+      offPeakNow: 'オフピーク',
+    }
+    const es = {
+      label: 'Saldo',
+      bonus: 'Crédito de bonificación',
+      failed: 'Saldo no disponible',
+      stale: 'puede estar desactualizado',
+      currentBalance: 'Saldo actual',
+      decrease: 'Reducción del saldo',
+      decreaseSince: 'Reducción del saldo (desde {time}, UTC+8)',
+      peakHours: 'Horas punta',
+      offPeakHours: 'Horas valle',
+      currentPeriod: 'Tarifa actual',
+      peakRule: 'Días laborables 09:00–12:00, 14:00–18:00 (UTC+8)',
+      offPeakRule: 'Todas las demás horas, fines de semana y festivos incluidos (UTC+8)',
+      peakNow: 'Punta',
+      offPeakNow: 'Valle',
+    }
+    const fr = {
+      label: 'Solde',
+      bonus: 'Crédit bonus',
+      failed: 'Solde indisponible',
+      stale: 'peut être obsolète',
+      currentBalance: 'Solde actuel',
+      decrease: 'Baisse du solde',
+      decreaseSince: 'Baisse du solde (depuis {time}, UTC+8)',
+      peakHours: 'Heures pleines',
+      offPeakHours: 'Heures creuses',
+      currentPeriod: 'Tarif actuel',
+      peakRule: 'Jours ouvrés 09:00–12:00, 14:00–18:00 (UTC+8)',
+      offPeakRule: 'Toutes les autres heures, week-ends et jours fériés inclus (UTC+8)',
+      peakNow: 'Plein',
+      offPeakNow: 'Creux',
+    }
+    const de = {
+      label: 'Guthaben',
+      bonus: 'Bonusguthaben',
+      failed: 'Guthaben nicht verfügbar',
+      stale: 'möglicherweise veraltet',
+      currentBalance: 'Aktuelles Guthaben',
+      decrease: 'Guthabenrückgang',
+      decreaseSince: 'Guthabenrückgang (seit {time}, UTC+8)',
+      peakHours: 'Hauptzeiten',
+      offPeakHours: 'Nebenzeiten',
+      currentPeriod: 'Aktueller Tarif',
+      peakRule: 'Werktage 09:00–12:00, 14:00–18:00 (UTC+8)',
+      offPeakRule: 'Alle anderen Zeiten, Wochenenden und Feiertage eingeschlossen (UTC+8)',
+      peakNow: 'Hauptzeit',
+      offPeakNow: 'Nebenzeit',
+    }
+    const ru = {
+      label: 'Баланс',
+      bonus: 'Бонусный баланс',
+      failed: 'Баланс недоступен',
+      stale: 'возможно, устарело',
+      currentBalance: 'Текущий баланс',
+      decrease: 'Уменьшение баланса',
+      decreaseSince: 'Уменьшение баланса (с {time}, UTC+8)',
+      peakHours: 'Пиковые часы',
+      offPeakHours: 'Непиковые часы',
+      currentPeriod: 'Текущий тариф',
+      peakRule: 'Рабочие дни 09:00–12:00, 14:00–18:00 (UTC+8)',
+      offPeakRule: 'Всё остальное время, включая выходные и праздники (UTC+8)',
+      peakNow: 'Пик',
+      offPeakNow: 'Непик',
+    }
+    const pt = {
+      label: 'Saldo',
+      bonus: 'Crédito de bônus',
+      failed: 'Saldo indisponível',
+      stale: 'pode estar desatualizado',
+      currentBalance: 'Saldo atual',
+      decrease: 'Redução do saldo',
+      decreaseSince: 'Redução do saldo (desde {time}, UTC+8)',
+      peakHours: 'Horários de pico',
+      offPeakHours: 'Horários fora de pico',
+      currentPeriod: 'Tarifa atual',
+      peakRule: 'Dias úteis 09:00–12:00, 14:00–18:00 (UTC+8)',
+      offPeakRule: 'Todos os outros horários, fins de semana e feriados incluídos (UTC+8)',
+      peakNow: 'Pico',
+      offPeakNow: 'Fora de pico',
+    }
 
     /** Currency symbol; an unknown currency falls back to its code beside the amount. */
     const SYMBOLS = { CNY: '¥', USD: '$' }
@@ -719,7 +815,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         let listeners = new Set()
         ctx.effect(() => () => { listeners = new Set() }, 'balance: refresh listeners')
-        ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'balance: dictionaries')
+        ctx.effect(() => ctx.locale.register(NS, { en, zh, ja, es, fr, de, ru, pt }), 'balance: dictionaries')
         // Settings and a returned top-up page publish an explicit refresh.
         ctx.effect(() => ctx.on('account-ui/refresh', () => {
           for (const listener of listeners) listener()

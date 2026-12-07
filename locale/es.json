@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Distintivo de saldo de la cuenta",
+    "description": "Muestra el saldo de la cuenta de DeepSeek con sesión iniciada bajo el cuadro de mensaje. Al hacer clic, abre la reducción del saldo desde la primera lectura del día y el horario de punta o valle actual (UTC+8). Se actualiza cada 5 segundos y se oculta sin sesión."
+  }
+}

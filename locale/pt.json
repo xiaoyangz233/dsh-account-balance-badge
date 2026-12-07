@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Selo de saldo da conta",
+    "description": "Mostra o saldo da conta DeepSeek conectada sob a caixa de mensagem. Ao clicar, abre a redução do saldo desde a primeira leitura do dia e o horário de pico ou fora de pico atual (UTC+8). Atualiza a cada 5 segundos e fica oculto sem login."
+  }
+}

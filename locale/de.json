@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Guthaben-Badge",
+    "description": "Zeigt das Guthaben des angemeldeten DeepSeek-Kontos unter dem Eingabefeld. Ein Klick öffnet den Guthabenrückgang seit dem ersten Abruf des Tages und den aktuellen Tarifzeitraum (Haupt- oder Nebenzeit, UTC+8). Aktualisierung etwa alle 5 Sekunden, ohne Anmeldung ausgeblendet."
+  }
+}
