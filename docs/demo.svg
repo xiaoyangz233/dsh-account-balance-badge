@@ -27,12 +27,12 @@
 
   <!-- composer strip with the badge -->
   <rect x="40" y="276" width="560" height="52" rx="14" fill="#26272a" stroke="#34363a" stroke-width="1"/>
-  <rect x="252" y="288" width="136" height="28" rx="8" fill="#323438"/>
-  <g transform="translate(264 294)">
+  <rect x="232" y="288" width="176" height="28" rx="8" fill="#323438"/>
+  <g transform="translate(244 294)">
     <path d="M2 4.6C2 3.72 2.72 3 3.6 3h8.8c.88 0 1.6.72 1.6 1.6v.65H3.6" fill="none" stroke="#c4c8cc" stroke-width="1.3" stroke-linecap="round"/>
     <rect x="2" y="5.25" width="12" height="7.9" rx="1.9" fill="none" stroke="#c4c8cc" stroke-width="1.3"/>
     <circle cx="10.9" cy="9.2" r="1.15" fill="#c4c8cc"/>
   </g>
-  <text x="286" y="307" fill="#e8eaed" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">余额 ¥12.34</text>
+  <text x="266" y="307" fill="#e8eaed" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">余额 ¥12.34 · 低谷</text>
   <text x="40" y="352" fill="#5f646a" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">示意：实际金额来自账户接口，随账户余额变化</text>
 </svg>

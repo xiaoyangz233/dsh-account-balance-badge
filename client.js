@@ -725,6 +725,16 @@ window.__ModuleLoader__.load({
 
       if (hidden) return null
 
+      // Shared day figures for the badge tooltip and the panel.
+      const peak = isPeakTime(new Date())
+      const today = dayKey(new Date())
+      const current = daily !== null && daily.date === today ? daily : null
+      const spentCents = current === null ? 0 : current.spentCents
+      const spentText = centsLabel(spentCents, current === null ? 'CNY' : current.currency)
+      const decreaseLabel = current !== null && typeof current.at === 'number'
+        ? t('decreaseSince', { time: clockText(current.at) })
+        : t('decrease')
+
       let text = '--'
       let detail = t('failed')
       let failed = true
@@ -734,10 +744,14 @@ window.__ModuleLoader__.load({
         amount = primaryAmount(state.wallets)
         if (amount === null) return null
         failed = false
-        text = t('label') + ' ' + amount
+        // The badge carries the balance plus the price window at a glance.
+        text = t('label') + ' ' + amount + ' · ' + (peak ? t('peakNow') : t('offPeakNow'))
         // Bonus credit is noise at zero; the account endpoint returns the wallet anyway.
         bonus = bonusTexts(state.bonusWallets)
-        detail = [text, ...(bonus.length > 0 ? [t('bonus') + ': ' + bonus.join(' / ')] : [])].join('\n')
+        detail = [
+          decreaseLabel + ': ' + spentText,
+          ...(bonus.length > 0 ? [t('bonus') + ': ' + bonus.join(' / ')] : []),
+        ].join('\n')
         if (state.stale) detail += '\n' + t('stale')
       }
 
@@ -750,16 +764,6 @@ window.__ModuleLoader__.load({
         style: { left: tip.left, top: tip.top, visibility: tip.placed ? 'visible' : 'hidden' },
       }, detail)
 
-      // Panel reuses the badge's own reading, so both surfaces always agree.
-      const peak = isPeakTime(new Date())
-      const today = dayKey(new Date())
-      const current = daily !== null && daily.date === today ? daily : null
-      const spentCents = current === null ? 0 : current.spentCents
-      const spentText = centsLabel(spentCents, current === null ? 'CNY' : current.currency)
-
-      const decreaseLabel = current !== null && typeof current.at === 'number'
-        ? t('decreaseSince', { time: clockText(current.at) })
-        : t('decrease')
       const rows = [
         [decreaseLabel, spentText],
         ...(bonus.length > 0 ? [[t('bonus'), bonus.join(' / ')]] : []),
