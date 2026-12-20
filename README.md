@@ -138,6 +138,7 @@ current peak / off-peak window.
 
 | 版本 | 日期 | 主要变更 |
 |---|---|---|
+| 1.1.3 | 2026-12-20 | 新增 `screenshots.json`，在市场详情页展示演示图 |
 | 1.1.2 | 2026-12-08 | 演示图与图标改为 PNG（市场只认位图），README 图片改用绝对地址 |
 | 1.1.1 | 2026-12-08 | 徽章余额旁显示高峰/低谷；悬停内容改为余额减少 |
 | 1.1.0 | 2026-12-07 | 补齐 DSH 全部 8 种界面语言（含插件管理器标题/简介）；非中文界面标注 UTC+8；文档补演示图 |
@@ -158,6 +159,7 @@ current peak / off-peak window.
 ├── locale/zh.json
 ├── icon.svg              # 插件图标
 ├── CHANGELOG.md          # 版本历史
+├── screenshots.json      # 市场详情页截图声明
 └── README.md
 ```
 
